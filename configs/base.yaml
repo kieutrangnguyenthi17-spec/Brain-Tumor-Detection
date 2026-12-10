@@ -1,0 +1,24 @@
+# configs/base.yaml  — pipeline đầy đủ (E5)
+# Các thí nghiệm ablation: copy file này, chỉ đổi dòng steps / mode
+#   E1: steps: []                      E2: steps: [crop]
+#   E3: steps: [crop, denoise]         E4: steps: [crop, clahe]
+#   E5: steps: [crop, denoise, clahe]  E6: như E5 + mode: multi
+
+seed: 42
+
+preprocess:
+  steps: [crop, denoise, clahe]
+  size: 224
+  mode: gray3            
+  params:
+    nlm_h: 5
+    clahe_clip: 2.0
+    clahe_tile: 8
+    crop_margin: 0.05
+    aug_rotate: 10
+    aug_flip: 0.5
+
+data:
+  batch_size: 32
+  num_workers: 0        
+  balance: pos_weight    
