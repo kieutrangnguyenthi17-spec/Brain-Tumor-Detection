@@ -1,0 +1,196 @@
+{
+  "dataset": "Brain Tumor MRI Dataset (Merged Binary Classification)",
+  "author": "Masoud Nickparvar",
+  "source": "https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset",
+  "license": "CC BY 4.0",
+  "task": "Phân loại nhị phân (Binary Classification): no_tumor (0) vs tumor (1)",
+  "binary_classes": {
+    "no_tumor": "Không có khối u (nhãn 0)",
+    "tumor": "Có khối u não: gồm glioma, meningioma, pituitary (nhãn 1)"
+  },
+  "original_4_classes_mapping": {
+    "glioma": "U thần kinh đệm (glioma) -> tumor",
+    "meningioma": "U màng não (meningioma) -> tumor",
+    "pituitary": "U tuyến yên (pituitary) -> tumor",
+    "notumor": "Không có khối u (notumor) -> no_tumor"
+  },
+  "deduplication": {
+    "removed_within_testing": 16,
+    "removed_train_leaking_test": 0,
+    "removed_within_training": 171
+  },
+  "raw_image": {
+    "total_valid_read": 7013,
+    "formats": {
+      ".jpg": 7013
+    },
+    "width_px": {
+      "min": 150,
+      "median": 512,
+      "max": 1375
+    },
+    "height_px": {
+      "min": 167,
+      "median": 512,
+      "max": 1446
+    },
+    "note": "Kích thước & kênh màu gốc không đồng nhất. File đầu ra chuẩn hóa thành JPEG 224x224, 3 kênh BGR uint8."
+  },
+  "output_image": {
+    "width": 224,
+    "height": 224,
+    "format": "jpg",
+    "channels": 3,
+    "jpeg_quality": 95
+  },
+  "preprocessing": {
+    "enable_crop": true,
+    "crop_method": "Gaussian blur 5x5, ngưỡng nhị phân 45, erode 2, dilate 2, contour lớn nhất, margin 2% (tối thiểu 6px), fallback nếu diện tích < 5% hoặc cạnh < 25% ảnh gốc.",
+    "crop_fallbacks": 30,
+    "enable_clahe": false,
+    "normalize": "Lưu dạng uint8 [0, 255]. Khi đưa vào model gọi normalize_image() để chia 255.0 về [0, 1]."
+  },
+  "split": {
+    "seed": 42,
+    "rule": "Lọc trùng MD5 ưu tiên giữ nguyên tập Testing làm test. Chia stratified 80% train / 20% val theo từng lớp gốc trong Training trước khi gộp thành 2 lớp và augment.",
+    "val_ratio_inside_training": 0.2,
+    "before_augment_binary": {
+      "train": {
+        "per_class": {
+          "no_tumor": 1025,
+          "tumor": 3319
+        },
+        "total": 4344,
+        "ratio_of_original_images": 0.6194
+      },
+      "val": {
+        "per_class": {
+          "no_tumor": 256,
+          "tumor": 829
+        },
+        "total": 1085,
+        "ratio_of_original_images": 0.1547
+      },
+      "test": {
+        "per_class": {
+          "no_tumor": 400,
+          "tumor": 1184
+        },
+        "total": 1584,
+        "ratio_of_original_images": 0.2259
+      }
+    },
+    "after_augment_binary": {
+      "train": {
+        "per_class": {
+          "no_tumor": 10250,
+          "tumor": 13276
+        },
+        "total": 23526
+      },
+      "val": {
+        "per_class": {
+          "no_tumor": 256,
+          "tumor": 829
+        },
+        "total": 1085
+      },
+      "test": {
+        "per_class": {
+          "no_tumor": 400,
+          "tumor": 1184
+        },
+        "total": 1584
+      }
+    },
+    "before_augment_raw_4_classes": {
+      "train": {
+        "per_class": {
+          "glioma": 1120,
+          "meningioma": 1109,
+          "pituitary": 1090,
+          "notumor": 1025
+        },
+        "total": 4344
+      },
+      "val": {
+        "per_class": {
+          "glioma": 280,
+          "meningioma": 277,
+          "pituitary": 272,
+          "notumor": 256
+        },
+        "total": 1085
+      },
+      "test": {
+        "per_class": {
+          "glioma": 386,
+          "meningioma": 398,
+          "pituitary": 400,
+          "notumor": 400
+        },
+        "total": 1584
+      }
+    },
+    "after_augment_raw_4_classes": {
+      "train": {
+        "per_class": {
+          "glioma": 4480,
+          "meningioma": 4436,
+          "pituitary": 4360,
+          "notumor": 10250
+        },
+        "total": 23526
+      },
+      "val": {
+        "per_class": {
+          "glioma": 280,
+          "meningioma": 277,
+          "pituitary": 272,
+          "notumor": 256
+        },
+        "total": 1085
+      },
+      "test": {
+        "per_class": {
+          "glioma": 386,
+          "meningioma": 398,
+          "pituitary": 400,
+          "notumor": 400
+        },
+        "total": 1584
+      }
+    },
+    "grand_total_images_after_augment": 26195,
+    "train_tumor_to_no_tumor_ratio": 1.2952
+  },
+  "augmentation": {
+    "applied_to": "train",
+    "copies_per_binary_class_including_original": {
+      "tumor": 4,
+      "no_tumor": 10
+    },
+    "rotation_deg": [
+      -10.0,
+      10.0
+    ],
+    "horizontal_flip_probability": 0.5,
+    "vertical_flip": false,
+    "scale": [
+      0.95,
+      1.05
+    ],
+    "shift_fraction": 0.04,
+    "brightness": [
+      0.88,
+      1.12
+    ],
+    "contrast": [
+      0.92,
+      1.08
+    ],
+    "gaussian_noise_prob": 0.25,
+    "reason": "Nhân ảnh cân bằng 2 lớp đạt >20.000 ảnh train mà vẫn giữ tính hợp lý giải phẫu (không lật dọc, xoay nhẹ)."
+  },
+  "failed_reads": []
+}

@@ -1,0 +1,11 @@
+.venv311/
+.venv314/
+streamlit_env/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+data/exp_A/
+data/exp_B/
+data/exp_C/
+data/exp_D/
