@@ -5,7 +5,6 @@ __pycache__/
 *.pyc
 data/raw/
 data/processed/
-data/exp_A/
-data/exp_B/
-data/exp_C/
-data/exp_D/
+data/nocrop_noaug/
+data/crop_noaug/
+data/crop_aug_clahe/

@@ -2,7 +2,7 @@
 Tính năng chính:
 - 3 nguồn đầu vào: tải ảnh từ máy, chụp trực tiếp bằng camera, hoặc chọn ảnh mẫu từ tập Test.
 - Chạy toàn bộ pipeline tiền xử lý import trực tiếp từ `preprocess.py` và hiển thị đầy đủ các ảnh trung gian.
-- Tự động nạp mô hình Keras (.keras, .h5) hoặc PyTorch (.pt, .pth) từ `models/` (có chế độ Demo khi chưa có weights).
+- Tự động nạp mô hình Keras (.keras, .h5) hoặc PyTorch (.pt, .pth), .joblib từ `models/` (có chế độ Demo khi chưa có weights).
 - Hiển thị kết quả dự đoán (nhãn, xác suất, thời gian ms & tốc độ FPS), Grad-CAM overlay (Keras & PyTorch),
   và nhánh mở rộng tách vùng nghi ngờ u (Segmentation Mask + Bounding Box kết hợp hậu xử lý hình thái học).
 - Kiểm thử hàng loạt (xuất CSV) và kiểm thử độ bền vững đủ 5 điều kiện (ánh sáng, nhiễu, mờ, góc chụp, độ phân giải).
@@ -187,7 +187,7 @@ def decode_uploaded_bgr(file_bytes: bytes) -> np.ndarray | None:
 def discover_model_files() -> list[Path]:
     if not MODELS_DIR.exists():
         return []
-    exts = {".keras", ".h5", ".pt", ".pth"}
+    exts = {".keras", ".h5", ".pt", ".pth", ".joblib"}
     return sorted(
         [p for p in MODELS_DIR.rglob("*") if p.is_file() and p.suffix.lower() in exts],
         key=lambda p: p.name.lower(),
@@ -227,6 +227,10 @@ def discover_sample_images(limit_per_class: int = 4) -> dict[str, Path]:
 def load_model_cached(model_path_str: str):
     path = Path(model_path_str)
     suffix = path.suffix.lower()
+    if suffix == ".joblib":
+        import joblib
+
+        return ("sklearn", joblib.load(path))
     if suffix in {".keras", ".h5"}:
         import tensorflow as tf
 
@@ -468,7 +472,17 @@ def run_inference(
         return prob_tumor, (heatmap if need_gradcam else None), elapsed_ms
 
     framework, model_obj = model_bundle
-    if framework == "keras":
+    if framework == "sklearn":
+        from src.train_hogsvm import make_hog
+
+        cfg = model_obj["hog_config"]
+        size = cfg["hog_size"]
+        gray = cv2.cvtColor(processed_bgr, cv2.COLOR_BGR2GRAY)
+        gray = cv2.resize(gray, (size, size), interpolation=cv2.INTER_AREA)
+        feat = make_hog(size, cfg["cell_size"], cfg["nbins"]).compute(gray).reshape(1, -1)
+        prob_tumor = float(model_obj["model"].predict_proba(feat)[0, 1])
+        heatmap = None
+    elif framework == "keras":
         batch = np.expand_dims(x_norm, axis=0)
         preds = model_obj.predict(batch, verbose=0)
         prob_tumor = _extract_tumor_prob_from_output(preds)
@@ -771,7 +785,9 @@ with tab_single:
         seg_info = None
         if enable_segmentation:
             with vis_cols[3]:
-                if pred_class == 1:
+                if pred_class == 1 and heatmap is None:
+                    st.info("Mô hình này không có Grad-CAM nên không tách vùng u.")
+                elif pred_class == 1:
                     seg_mask, seg_overlay, seg_info = segment_tumor_region(
                         processed_bgr, heatmap=heatmap, cam_threshold=cam_seg_threshold
                     )
