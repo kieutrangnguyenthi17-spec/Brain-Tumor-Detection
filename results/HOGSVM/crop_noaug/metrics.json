@@ -1,0 +1,91 @@
+{
+  "model_name": "hog_linear_svm",
+  "feature_dim": 1764,
+  "config": {
+    "hog_size": 128,
+    "cell_size": 16,
+    "nbins": 9,
+    "best_c": 0.01,
+    "cv_calib": 3,
+    "seed": 42
+  },
+  "training": {
+    "feature_extract_seconds": 13.88,
+    "train_time_seconds": 14.84,
+    "best_val_f1": 0.98
+  },
+  "test_metrics": {
+    "accuracy": 0.9691,
+    "precision": 0.9905,
+    "recall": 0.9679,
+    "f1_score": 0.9791,
+    "specificity": 0.9725,
+    "roc_auc": 0.9945,
+    "threshold": 0.5
+  },
+  "confusion_matrix": {
+    "tn": 389,
+    "fp": 11,
+    "fn": 38,
+    "tp": 1146
+  },
+  "per_raw_class_test": {
+    "glioma": {
+      "total": 386,
+      "correct": 364,
+      "errors": 22,
+      "accuracy": 0.943
+    },
+    "meningioma": {
+      "total": 398,
+      "correct": 384,
+      "errors": 14,
+      "accuracy": 0.9648
+    },
+    "notumor": {
+      "total": 400,
+      "correct": 389,
+      "errors": 11,
+      "accuracy": 0.9725
+    },
+    "pituitary": {
+      "total": 400,
+      "correct": 398,
+      "errors": 2,
+      "accuracy": 0.995
+    }
+  },
+  "inference_speed": {
+    "single_image_ms": 2.59,
+    "single_image_fps": 386.7,
+    "batch_ms_per_image": 0.68,
+    "batch_fps": 1466.4
+  },
+  "classification_report": {
+    "no_tumor": {
+      "precision": 0.9110070257611241,
+      "recall": 0.9725,
+      "f1-score": 0.9407496977025392,
+      "support": 400.0
+    },
+    "tumor": {
+      "precision": 0.9904926534140017,
+      "recall": 0.9679054054054054,
+      "f1-score": 0.979068774028193,
+      "support": 1184.0
+    },
+    "accuracy": 0.9690656565656566,
+    "macro avg": {
+      "precision": 0.9507498395875629,
+      "recall": 0.9702027027027027,
+      "f1-score": 0.9599092358653661,
+      "support": 1584.0
+    },
+    "weighted avg": {
+      "precision": 0.9704205252188305,
+      "recall": 0.9690656565656566,
+      "f1-score": 0.9693922396025229,
+      "support": 1584.0
+    }
+  }
+}
