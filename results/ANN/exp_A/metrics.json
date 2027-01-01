@@ -27,7 +27,7 @@
     "best_epoch": 21,
     "best_val_loss": 0.1413,
     "best_val_accuracy": 0.9806,
-    "train_time_seconds": 122.99
+    "train_time_seconds": 98.14
   },
   "test_metrics": {
     "loss": 0.2502,
@@ -72,10 +72,10 @@
     }
   },
   "inference_speed": {
-    "single_image_ms": 8.1,
-    "single_image_fps": 123.5,
-    "batch_ms_per_image": 0.7,
-    "batch_fps": 1435.9
+    "single_image_ms": 4.57,
+    "single_image_fps": 218.8,
+    "batch_ms_per_image": 0.4,
+    "batch_fps": 2523.5
   },
   "classification_report": {
     "no_tumor": {

@@ -1,0 +1,107 @@
+{
+  "model_name": "ann_binary",
+  "total_params": 2442881,
+  "config": {
+    "img_size": 224,
+    "pool_size": 4,
+    "hidden_units": [
+      256,
+      128
+    ],
+    "dropout": 0.35,
+    "l2": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 30,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "patience": 6,
+    "class_weight": {
+      "0": 1.1476,
+      "1": 0.886
+    },
+    "seed": 42,
+    "grid_search": false
+  },
+  "training": {
+    "epochs_ran": 12,
+    "best_epoch": 6,
+    "best_val_loss": 0.3007,
+    "best_val_accuracy": 0.9594,
+    "train_time_seconds": 188.85
+  },
+  "test_metrics": {
+    "loss": 0.3935,
+    "accuracy": 0.9047,
+    "precision": 0.985,
+    "recall": 0.886,
+    "f1_score": 0.9329,
+    "specificity": 0.96,
+    "roc_auc": 0.9751,
+    "threshold": 0.5
+  },
+  "confusion_matrix": {
+    "tn": 384,
+    "fp": 16,
+    "fn": 135,
+    "tp": 1049
+  },
+  "per_raw_class_test": {
+    "glioma": {
+      "total": 386,
+      "correct": 341,
+      "errors": 45,
+      "accuracy": 0.8834
+    },
+    "meningioma": {
+      "total": 398,
+      "correct": 311,
+      "errors": 87,
+      "accuracy": 0.7814
+    },
+    "notumor": {
+      "total": 400,
+      "correct": 384,
+      "errors": 16,
+      "accuracy": 0.96
+    },
+    "pituitary": {
+      "total": 400,
+      "correct": 397,
+      "errors": 3,
+      "accuracy": 0.9925
+    }
+  },
+  "inference_speed": {
+    "single_image_ms": 4.69,
+    "single_image_fps": 213.3,
+    "batch_ms_per_image": 0.45,
+    "batch_fps": 2239.0
+  },
+  "classification_report": {
+    "no_tumor": {
+      "precision": 0.7398843930635838,
+      "recall": 0.96,
+      "f1-score": 0.8356909684439608,
+      "support": 400.0
+    },
+    "tumor": {
+      "precision": 0.9849765258215962,
+      "recall": 0.8859797297297297,
+      "f1-score": 0.9328590484659849,
+      "support": 1184.0
+    },
+    "accuracy": 0.9046717171717171,
+    "macro avg": {
+      "precision": 0.86243045944259,
+      "recall": 0.9229898648648649,
+      "f1-score": 0.8842750084549729,
+      "support": 1584.0
+    },
+    "weighted avg": {
+      "precision": 0.9230845731049264,
+      "recall": 0.9046717171717171,
+      "f1-score": 0.9083216545210294,
+      "support": 1584.0
+    }
+  }
+}
