@@ -5,7 +5,7 @@ Các điểm cần chú ý trong pipeline này:
 - Chia train/val phân tầng (stratified 80/20) theo 4 lớp gốc trước khi gộp thành 2 lớp (no_tumor, tumor)
   và giữ nguyên tên lớp gốc trong tên file để phục vụ phân tích lỗi.
 - Crop vùng não trên độ phân giải gốc rồi mới resize 224x224, bổ sung ngưỡng an toàn tránh cắt nhầm nhiễu góc.
-- Tùy chọn tăng cường tương phản CLAHE (phục vụ thực nghiệm so sánh & ablation).
+- Tùy chọn tăng cường tương phản CLAHE phục vụ thực nghiệm so sánh & ablation.
 - Chỉ augment tập train theo tỉ lệ cân bằng lớp (mặc định 4 bản/ảnh tumor, 10 bản/ảnh no_tumor -> ~25.900 ảnh train
   trên bộ Masoud), không lật dọc, xoay tối đa ±10 độ.
 - Đọc/ghi ảnh an toàn với đường dẫn tiếng Việt (Unicode) và ảnh 1 kênh / 4 kênh / 16-bit.
