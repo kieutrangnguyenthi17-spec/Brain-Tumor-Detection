@@ -29,11 +29,11 @@ Bốn lớp gốc được gộp thành hai: `glioma`, `meningioma`, `pituitary`
 
 | Tập | no_tumor | tumor | Tổng |
 |---|---|---|---|
-| Train (sau augmentation) | 10.250 | 13.276 | 23.526 |
-| Validation | 256 | 829 | 1.085 |
-| Test | 400 | 1.184 | 1.584 |
+| Train (sau augmentation) | 10.000 | 12.932 | 22.932 |
+| Validation | 250 | 809 | 1.059 |
+| Test | 400 | 1.178 | 1.578 |
 
-Ảnh trùng hoàn toàn (theo MD5) được loại: 171 ảnh ở train, 16 ảnh ở test.
+Ảnh giống hệt nhau sau tiền xử lý (MD5 trên pixel) được loại trước khi chia train/validation: 22 ảnh trùng trong test, 116 ảnh train trùng với test, 192 ảnh trùng trong train.
 
 ## 4. Tiền xử lý
 
@@ -89,15 +89,17 @@ foreach ($c in "nocrop_noaug","crop_noaug","crop_aug_clahe") {
 
 | Case | Accuracy | Precision | Recall | F1 | Specificity | ROC AUC |
 |---|---|---|---|---|---|---|
-| `nocrop_noaug` | 96,59% | 99,39% | 96,03% | 97,68% | 98,25% | 0,9909 |
-| `crop_noaug` | 96,91% | 99,05% | 96,79% | 97,91% | 97,25% | 0,9945 |
-| `crop_aug` | 95,08% | 99,64% | 93,75% | 96,61% | 99,00% | 0,9936 |
-| `crop_aug_clahe` | 95,01% | 99,73% | 93,58% | 96,56% | 99,25% | 0,9913 |
+| `nocrop_noaug` | 93,66% | 99,45% | 92,02% | 95,59% | 98,50% | 0,9817 |
+| `crop_noaug` | 96,01% | 99,12% | 95,50% | 97,28% | 97,50% | 0,9918 |
+| `crop_aug` | 94,17% | 99,45% | 92,70% | 95,96% | 98,50% | 0,9909 |
+| `crop_aug_clahe` | 93,66% | 99,36% | 92,11% | 95,59% | 98,25% | 0,9875 |
 
-Crop cải thiện nhẹ kết quả. Augmentation và CLAHE không cải thiện HOG + SVM: specificity tăng nhưng recall giảm.
+- **Crop có ích:** accuracy tăng từ 93,66% lên 96,01%, recall tăng từ 92,02% lên 95,50%.
+- **Augmentation không giúp HOG + SVM:** recall giảm từ 95,50% xuống 92,70%, specificity tăng nhẹ.
+- **CLAHE không giúp thêm:** các chỉ số thấp hơn nhẹ so với `crop_aug`.
 
 ## 7. Hạn chế
 
 - Ảnh `notumor` có độ phân giải nhỏ hơn rõ so với các lớp u, mô hình có thể học theo nguồn ảnh.
-- Train và validation chia theo ảnh, không theo bệnh nhân; MD5 không phát hiện được ảnh gần giống.
-- Kết quả so sánh tiền xử lý chỉ áp dụng cho HOG + SVM.
+- Train và validation chia theo ảnh, không theo bệnh nhân; bộ lọc MD5 không phát hiện được ảnh gần giống.
+- Resize ép về hình vuông nên ảnh bị kéo giãn nhẹ.

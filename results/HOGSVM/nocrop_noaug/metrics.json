@@ -5,48 +5,48 @@
     "hog_size": 128,
     "cell_size": 16,
     "nbins": 9,
-    "best_c": 1.0,
+    "best_c": 0.1,
     "cv_calib": 3,
     "seed": 42
   },
   "training": {
-    "feature_extract_seconds": 13.67,
-    "train_time_seconds": 13.59,
-    "best_val_f1": 0.9843
+    "feature_extract_seconds": 12.65,
+    "train_time_seconds": 16.02,
+    "best_val_f1": 0.9901
   },
   "test_metrics": {
-    "accuracy": 0.9659,
-    "precision": 0.9939,
-    "recall": 0.9603,
-    "f1_score": 0.9768,
-    "specificity": 0.9825,
-    "roc_auc": 0.9909,
+    "accuracy": 0.9366,
+    "precision": 0.9945,
+    "recall": 0.9202,
+    "f1_score": 0.9559,
+    "specificity": 0.985,
+    "roc_auc": 0.9817,
     "threshold": 0.5
   },
   "confusion_matrix": {
-    "tn": 393,
-    "fp": 7,
-    "fn": 47,
-    "tp": 1137
+    "tn": 394,
+    "fp": 6,
+    "fn": 94,
+    "tp": 1084
   },
   "per_raw_class_test": {
     "glioma": {
-      "total": 386,
-      "correct": 354,
-      "errors": 32,
-      "accuracy": 0.9171
+      "total": 383,
+      "correct": 341,
+      "errors": 42,
+      "accuracy": 0.8903
     },
     "meningioma": {
-      "total": 398,
-      "correct": 384,
-      "errors": 14,
-      "accuracy": 0.9648
+      "total": 395,
+      "correct": 344,
+      "errors": 51,
+      "accuracy": 0.8709
     },
     "notumor": {
       "total": 400,
-      "correct": 393,
-      "errors": 7,
-      "accuracy": 0.9825
+      "correct": 394,
+      "errors": 6,
+      "accuracy": 0.985
     },
     "pituitary": {
       "total": 400,
@@ -56,36 +56,36 @@
     }
   },
   "inference_speed": {
-    "single_image_ms": 2.16,
-    "single_image_fps": 462.6,
-    "batch_ms_per_image": 0.54,
-    "batch_fps": 1866.1
+    "single_image_ms": 2.03,
+    "single_image_fps": 492.3,
+    "batch_ms_per_image": 0.51,
+    "batch_fps": 1943.4
   },
   "classification_report": {
     "no_tumor": {
-      "precision": 0.8931818181818182,
-      "recall": 0.9825,
-      "f1-score": 0.9357142857142857,
+      "precision": 0.8073770491803278,
+      "recall": 0.985,
+      "f1-score": 0.8873873873873874,
       "support": 400.0
     },
     "tumor": {
-      "precision": 0.9938811188811189,
-      "recall": 0.9603040540540541,
-      "f1-score": 0.9768041237113402,
-      "support": 1184.0
+      "precision": 0.9944954128440368,
+      "recall": 0.9202037351443124,
+      "f1-score": 0.9559082892416225,
+      "support": 1178.0
     },
-    "accuracy": 0.9659090909090909,
+    "accuracy": 0.9366286438529785,
     "macro avg": {
-      "precision": 0.9435314685314685,
-      "recall": 0.971402027027027,
-      "f1-score": 0.9562592047128129,
-      "support": 1584.0
+      "precision": 0.9009362310121822,
+      "recall": 0.9526018675721561,
+      "f1-score": 0.921647838314505,
+      "support": 1578.0
     },
     "weighted avg": {
-      "precision": 0.9684520025429116,
-      "recall": 0.9659090909090909,
-      "f1-score": 0.9664279019949122,
-      "support": 1584.0
+      "precision": 0.9470636349825134,
+      "recall": 0.9366286438529785,
+      "f1-score": 0.938539239341943,
+      "support": 1578.0
     }
   }
 }
