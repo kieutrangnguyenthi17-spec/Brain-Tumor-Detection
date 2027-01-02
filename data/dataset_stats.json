@@ -15,14 +15,14 @@
     "notumor": "Không có khối u (notumor) -> no_tumor"
   },
   "deduplication": {
-    "removed_within_testing": 16,
-    "removed_train_leaking_test": 0,
-    "removed_within_training": 171
+    "removed_within_testing": 22,
+    "removed_train_leaking_test": 116,
+    "removed_within_training": 192
   },
   "raw_image": {
-    "total_valid_read": 7013,
+    "total_valid_read": 6870,
     "formats": {
-      ".jpg": 7013
+      ".jpg": 6870
     },
     "width_px": {
       "min": 150,
@@ -46,7 +46,7 @@
   "preprocessing": {
     "enable_crop": true,
     "crop_method": "Gaussian blur 5x5, ngưỡng nhị phân 45, erode 2, dilate 2, contour lớn nhất, margin 2% (tối thiểu 6px), fallback nếu diện tích < 5% hoặc cạnh < 25% ảnh gốc.",
-    "crop_fallbacks": 30,
+    "crop_fallbacks": 29,
     "enable_clahe": false,
     "normalize": "Lưu dạng uint8 [0, 255]. Khi đưa vào model gọi normalize_image() để chia 255.0 về [0, 1]."
   },
@@ -57,112 +57,112 @@
     "before_augment_binary": {
       "train": {
         "per_class": {
-          "no_tumor": 1025,
-          "tumor": 3319
+          "no_tumor": 1000,
+          "tumor": 3233
         },
-        "total": 4344,
-        "ratio_of_original_images": 0.6194
+        "total": 4233,
+        "ratio_of_original_images": 0.6162
       },
       "val": {
         "per_class": {
-          "no_tumor": 256,
-          "tumor": 829
+          "no_tumor": 250,
+          "tumor": 809
         },
-        "total": 1085,
-        "ratio_of_original_images": 0.1547
+        "total": 1059,
+        "ratio_of_original_images": 0.1541
       },
       "test": {
         "per_class": {
           "no_tumor": 400,
-          "tumor": 1184
+          "tumor": 1178
         },
-        "total": 1584,
-        "ratio_of_original_images": 0.2259
+        "total": 1578,
+        "ratio_of_original_images": 0.2297
       }
     },
     "after_augment_binary": {
       "train": {
         "per_class": {
-          "no_tumor": 10250,
-          "tumor": 13276
+          "no_tumor": 10000,
+          "tumor": 12932
         },
-        "total": 23526
+        "total": 22932
       },
       "val": {
         "per_class": {
-          "no_tumor": 256,
-          "tumor": 829
+          "no_tumor": 250,
+          "tumor": 809
         },
-        "total": 1085
+        "total": 1059
       },
       "test": {
         "per_class": {
           "no_tumor": 400,
-          "tumor": 1184
+          "tumor": 1178
         },
-        "total": 1584
+        "total": 1578
       }
     },
     "before_augment_raw_4_classes": {
       "train": {
         "per_class": {
-          "glioma": 1120,
-          "meningioma": 1109,
-          "pituitary": 1090,
-          "notumor": 1025
+          "glioma": 1117,
+          "meningioma": 1030,
+          "pituitary": 1086,
+          "notumor": 1000
         },
-        "total": 4344
+        "total": 4233
       },
       "val": {
         "per_class": {
-          "glioma": 280,
-          "meningioma": 277,
+          "glioma": 279,
+          "meningioma": 258,
           "pituitary": 272,
-          "notumor": 256
+          "notumor": 250
         },
-        "total": 1085
+        "total": 1059
       },
       "test": {
         "per_class": {
-          "glioma": 386,
-          "meningioma": 398,
+          "glioma": 383,
+          "meningioma": 395,
           "pituitary": 400,
           "notumor": 400
         },
-        "total": 1584
+        "total": 1578
       }
     },
     "after_augment_raw_4_classes": {
       "train": {
         "per_class": {
-          "glioma": 4480,
-          "meningioma": 4436,
-          "pituitary": 4360,
-          "notumor": 10250
+          "glioma": 4468,
+          "meningioma": 4120,
+          "pituitary": 4344,
+          "notumor": 10000
         },
-        "total": 23526
+        "total": 22932
       },
       "val": {
         "per_class": {
-          "glioma": 280,
-          "meningioma": 277,
+          "glioma": 279,
+          "meningioma": 258,
           "pituitary": 272,
-          "notumor": 256
+          "notumor": 250
         },
-        "total": 1085
+        "total": 1059
       },
       "test": {
         "per_class": {
-          "glioma": 386,
-          "meningioma": 398,
+          "glioma": 383,
+          "meningioma": 395,
           "pituitary": 400,
           "notumor": 400
         },
-        "total": 1584
+        "total": 1578
       }
     },
-    "grand_total_images_after_augment": 26195,
-    "train_tumor_to_no_tumor_ratio": 1.2952
+    "grand_total_images_after_augment": 25569,
+    "train_tumor_to_no_tumor_ratio": 1.2932
   },
   "augmentation": {
     "applied_to": "train",

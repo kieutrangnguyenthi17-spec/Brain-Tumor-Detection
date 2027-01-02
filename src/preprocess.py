@@ -43,8 +43,6 @@ CROP_MIN_SIDE_PX = 32
 MAX_ROTATION_DEG = 10.0
 
 # Tỉ lệ nhân ảnh mặc định cho tập train (bao gồm 1 ảnh gốc đã xử lý):
-# Trên bộ Masoud (~3.294 ảnh train tumor, ~1.276 ảnh train no_tumor):
-# 3.294 * 4 = 13.176 (tumor) và 1.276 * 10 = 12.760 (no_tumor) -> ~25.936 ảnh train cân bằng (~50.8% / 49.2%).
 DEFAULT_TUMOR_COPIES = 4
 DEFAULT_NO_TUMOR_COPIES = 10
 
@@ -116,11 +114,12 @@ def list_images(class_dir: Path) -> list[Path]:
 
 
 def file_md5(path: Path) -> str:
-    hasher = hashlib.md5()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            hasher.update(chunk)
-    return hasher.hexdigest()
+    """MD5 của ảnh SAU tiền xử lý: bắt được ảnh giống nhau dù file khác nhau."""
+    image = read_bgr(path)
+    if image is None:
+        return hashlib.md5(path.read_bytes()).hexdigest()
+    processed, _, _ = preprocess_bgr(image)
+    return hashlib.md5(processed.tobytes()).hexdigest()
 
 
 def ensure_bgr_uint8(image: np.ndarray | None) -> np.ndarray | None:
